@@ -1,93 +1,51 @@
 ---
-import articlesList from "../data/articles_list";
+import articlesList from '../data/articles_list';
+import Heading from './card_8x1.astro';
+const { title } = Astro.props;
 ---
-
-<div
-  class="card max-lg:card-compact rounded-2xl shadow-xl shadow-accent hover:bg-primary-focus hover:shadow-gray-500 bg-primary w-full lg:w-[54rem] min-h-[26rem] mb-8"
->
-  <div class="card-body">
-    <div class="tabs tabs-boxed rounded-xl max-sm:py-2">
-      {
-        articlesList.map((articles, index) => (
-          <div class="max-sm:px-2 tab tab-sm md:tab-lg" data-tab-index={index}>
-            {articles.title}
-          </div>
-        ))
-      }
+<div class="articles surface">
+  <div class="article-header">
+    <Heading info={{title}} />
+    <div role="tablist" aria-label="文章分类" style={`--count:${articlesList.length}`}>
+      {articlesList.map(({title}, i) => (
+        <button type="button" role="tab" id={`category-${i}`} aria-controls={`list-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{title}</button>
+      ))}
     </div>
-
-    {
-      articlesList.map((articles, index) => (
-        <div
-          class={`tab-content ${index === 0 ? "block" : "hidden"}`}
-          data-tab-index={index}
-        >
-          {articles.articles.map((article) => (
-            <a
-              class="card card-compact rounded-xl bg-neutral mt-2 hover:bg-base-300"
-              href={article.url}
-              target="_blank"
-            >
-              <div class="card-body">
-                <div class="text-base md:text-xl sm:flex sm:justify-between">
-                  {article.title}
-                  <div class="inline-block float-right text-gray-500">
-                    {article.time}
-                  </div>
-                </div>
-              </div>
-            </a>
-          ))}
-
-          <div class="pt-2" />
-
-          <div class="card-actions justify-end">
-            <a
-              class="btn btn-md btn-wide rounded-xl capitalize border-0 max-w-full text-xl"
-              href={articles.url}
-              target="_blank"
-            >
-              查看更多
-            </a>
-          </div>
-        </div>
-      ))
-    }
   </div>
+  {articlesList.map(({articles,url}, i) => (
+    <div role="tabpanel" id={`list-${i}`} aria-labelledby={`category-${i}`} hidden={i !== 0}>
+      {articles.map(article => (
+        <a class="article" href={article.url} target="_blank">
+          <span>{article.title}</span>
+          <time datetime={article.time.replaceAll('.', '-')}>{article.time}</time>
+          <span class="out" aria-hidden="true"></span>
+        </a>
+      ))}
+      <a class="more action" href={url} target="_blank">查看更多<span class="out" aria-hidden="true"></span></a>
+    </div>
+  ))}
 </div>
-
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const tabs = document.querySelectorAll(".tab");
-    const contents = document.querySelectorAll(".tab-content");
-
-    function setActiveTab(index: number) {
-      tabs.forEach((tab, i) => {
-        if (i === index) {
-          tab.classList.add("tab-active");
-        } else {
-          tab.classList.remove("tab-active");
-        }
-      });
-
-      contents.forEach((content, i) => {
-        if (i === index) {
-          content.classList.remove("hidden");
-          content.classList.add("block");
-        } else {
-          content.classList.add("hidden");
-          content.classList.remove("block");
-        }
-      });
-    }
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const index = parseInt(tab.getAttribute("data-tab-index"));
-        setActiveTab(index);
-      });
+  const bar = document.querySelector<HTMLElement>('.articles [role=tablist]')!;
+  const tabs = Array.from(bar.querySelectorAll('button'));
+  function select(index: number) {
+    bar.style.setProperty('--active',String(index));
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected',String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = i !== index;
     });
-
-    setActiveTab(0);
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const next = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0, End: tabs.length - 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
   });
 </script>

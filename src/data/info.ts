@@ -1,6 +1,6 @@
 export default {
   title: "idealclover",
-  desc: "Stay simple, stay naive.",
+  desc: "严肃活泼，热忱真诚",
   imgUrl: "https://cdn.idealclover.cn/Projects/homepage/icon.png",
   location: "Beijing, China",
   titleCard: {
@@ -63,38 +63,26 @@ export default {
     {
       title: "知乎",
       url: "https://www.zhihu.com/people/cuicuijiang",
-      bgStyle:
-        "bg-[#0275D2] shadow-[#0275D2]/75 hover:bg-[#0275D2]/75 hover:shadow-[#0275D2]",
       btnText: "2916 Followers",
-      textStyle: "text-white",
-      btnStyle: "zhihu text-white",
+      platform: "zhihu",
     },
     {
       title: "Bilibili",
       url: "https://space.bilibili.com/5044093",
       btnText: "1686 Followers",
-      bgStyle:
-        "bg-[#FB7299] shadow-[#FB7299]/75 hover:bg-[#FB7299]/75 hover:shadow-[#FB7299]",
-      btnStyle: "bili text-white",
-      textStyle: "text-white",
+      platform: "bili",
     },
     {
       title: "GitHub",
       url: "https://github.com/idealclover",
       btnText: "808 Followers",
-      bgStyle:
-        "bg-[#181717] shadow-[#181717]/75 hover:bg-[#181717]/75 hover:shadow-[#181717]",
-      btnStyle: "github text-white",
-      textStyle: "text-white",
+      platform: "github",
     },
     {
       title: "即刻",
       url: "https://web.okjike.com/u/e2ede1ee-79e6-420b-92fc-9983566db44c",
       btnText: "537 Followers",
-      bgStyle:
-        "bg-[#FFE411] shadow-[#C9A705]/75 hover:bg-[#C9A705]/75 hover:shadow-[#C9A705]",
-      btnStyle: "text-white",
-      textStyle: "text-white",
+      platform: "jike",
     },
     // {
     //   title: "网易云",
@@ -145,14 +133,8 @@ export default {
       fulldesc: "写下日记，收到温暖，浇灌花儿",
       subdesc: "APP/小程序",
       url: "https://m.flowerdiary.top/",
-      btnStyle: "bg-[#66D4BC] hover:bg-[#8DEDDE] text-white",
-      btnText: "8W+ Diaries 📖",
-      textStyle: "text-white",
-      // 心花日记的颜色太浅了 深一个档位
-      bgStyle:
-        "bg-[#3DA88B] shadow-[#3DA88B]/75 hover:bg-[#3DA88B]/75 hover:shadow-[#3DA88B]",
-      // bgStyle:
-      //   "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
+      btnText: "8W+ Diaries",
+      art: "flower",
     },
     {
       title: "小刻食堂",
@@ -160,13 +142,8 @@ export default {
       fulldesc: "明日方舟蹲饼助手，实时获取兔兔动态",
       subdesc: "安卓/iOS APP",
       url: "https://ceobecanteen.top/",
-      btnStyle: "bg-[#FABA81] hover:bg-[#FDD5A7] text-white",
-      btnText: "1K+ Users 👤",
-      textStyle: "text-white",
-      bgStyle:
-        "bg-[#f1995a] shadow-[#f1995a]/75 hover:bg-[#f1995a]/75 hover:shadow-[#f1995a]",
-      // bgStyle:
-      //   "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
+      btnText: "1K+ Users",
+      art: "bowl",
     },
     {
       title: "我要戴口罩",
@@ -174,39 +151,38 @@ export default {
       fulldesc: "给头像戴个口罩，总计 UV 100w+",
       subdesc: "微信小程序",
       url: "https://idealclover.top/archives/602",
-      btnText: "1M+ Users 🔥",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
+      btnText: "1M+ Users",
+      art: "mask",
     },
     {
       title: "毕业帽头像",
+      secondaryOnPhone: true,
       desc: "给头像戴顶毕业帽",
       fulldesc: "给头像戴顶毕业帽，让我们跃入人海",
       subdesc: "微信小程序",
       url: "https://idealclover.top/archives/622",
-      btnText: "1K+ Users 👤",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500 max-sm:hidden",
+      btnText: "1K+ Users",
+      art: "cap",
     },
     {
       title: "Merger-Plus",
+      secondaryOnPhone: true,
       desc: "可配置的打赏页",
       fulldesc: "简洁、美观、可配置的打赏页面",
       subdesc: "应用于个人打赏",
       url: "https://donate.idealclover.cn",
-      btnText: "91 Stars ✨",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500 max-sm:hidden",
+      btnText: "91 Stars",
+      art: "heart",
     },
     {
       title: "Easy-DLD",
+      secondaryOnPhone: true,
       desc: "可配置应用下载页",
       fulldesc: "简洁、美观、可配置的应用下载页",
       subdesc: "应用于南哪课表",
       url: "https://nju.app",
-      btnText: "65 Stars ✨",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500 max-sm:hidden",
+      btnText: "65 Stars",
+      art: "download",
     },
     {
       title: "Caritas APP",
@@ -214,11 +190,8 @@ export default {
       fulldesc: "整理了一些答主的优质知乎回答",
       subdesc: "安卓/iOS APP",
       url: "https://zhuanlan.zhihu.com/p/556201282",
-      btnText: "1K+ Likes ❤️",
-      textStyle: "text-white",
-      btnStyle: "bg-[#FEAD68] hover:bg-[#FFCC96] text-white",
-      bgStyle:
-        "bg-[#fc883b] shadow-[#fc883b]/75 hover:bg-[#fc883b]/75 hover:shadow-[#fc883b]",
+      btnText: "1K+ Likes",
+      art: "book",
     },
     {
       title: "Unitypecho",
@@ -226,11 +199,8 @@ export default {
       subdesc: "适配 Typecho",
       fulldesc: "使用 UniAPP 搭建的小程序博客",
       url: "https://idealclover.top/archives/613",
-      btnText: "141 Stars ✨",
-      textStyle: "text-white",
-      btnStyle: "bg-[#54E236] hover:bg-[#84F675] text-white",
-      bgStyle:
-        "bg-[#2cbb00] shadow-[#2cbb00]/75 hover:bg-[#2cbb00]/75 hover:shadow-[#2cbb00]",
+      btnText: "141 Stars",
+      art: "pen",
     },
   ],
   projectCardEnd: {
@@ -322,40 +292,24 @@ export default {
   ],
   teleCards: [
     {
-      title: "Email: idealclover@163.com",
+      title: "邮件",
       url: "mailto:idealclover@163.com",
       iconClass: "mail_s",
-      iconInfoClass: "mail",
-      textStyle: "font-normal",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
     },
     {
-      title: "QQ: 1455169173",
+      title: "QQ",
       url: "http://wpa.qq.com/msgrd?v=3&uin=1455169173&site=qq&menu=yes",
       iconClass: "QQ_s",
-      iconInfoClass: "QQ",
-      textStyle: "font-normal",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
     },
     {
-      title: "Telegram: @idealclover",
-      url: "http://t.me/idealclover",
+      title: "Telegram",
+      url: "https://t.me/idealclover",
       iconClass: "telegram_s",
-      iconInfoClass: "telegram",
-      textStyle: "font-normal",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
     },
     {
-      title: "Twitter: @idealclover",
+      title: "Twitter",
       url: "https://twitter.com/idealclover",
       iconClass: "twitter_s",
-      iconInfoClass: "twitter",
-      textStyle: "font-normal",
-      bgStyle:
-        "bg-primary hover:bg-primary-focus shadow-accent hover:shadow-gray-500",
     },
   ],
 };

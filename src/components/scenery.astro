@@ -1,0 +1,65 @@
+---
+const { variant } = Astro.props;
+---
+{variant === 'about' ? (
+  <svg class="garden" viewBox="0 0 190 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <defs>
+      <g id="blade">
+        <path fill="#3ba774" d="M0 0C-13-8-34-27-28-45Q-22-61 0-53Q22-61 28-45C34-27 13-8 0 0"/>
+        <path fill="#64c38d" d="M0 0C-13-8-34-27-28-45Q-22-61 0-53Z"/>
+        <path fill="none" stroke="#bdebb0" stroke-width="3" d="M-22-38Q-10-37 0-27Q10-37 22-38" />
+      </g>
+      <g id="sprig">{[0,90,180,270].map(angle => <use href="#blade" transform={`rotate(${angle})`}/>)}</g>
+    </defs>
+    <g class="stems">
+      <path d="M48 208Q110 175 126 76 M134 212Q126 166 76 158 M150 212Q144 191 188 162" fill="none" stroke="#389968" stroke-width="4" />
+      <use href="#sprig" transform="translate(126 76) rotate(22) scale(.94)"/>
+      <use href="#sprig" transform="translate(76 158) rotate(-20) scale(.57)"/>
+      <use href="#sprig" transform="translate(188 162) rotate(42) scale(.72)"/>
+    </g>
+    <use href="#star" x="50" y="53" fill="#efb539"/><use href="#star" x="172" y="109" fill="white"/>
+  </svg>
+) : (
+  <svg class="night" viewBox="0 0 440 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2=".85" y2=".35"><stop stop-color="#142941"/><stop offset="1" stop-color="#335572"/></linearGradient>
+      <path id="pine" d="M0 0l-5 12 2-1-5 10 4-1-7 12h22L4 20l4 1-5-10 2 1Z"/>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h440v200H0z"/>
+    <g fill="#fffbe3">
+      {Array.from({length:36},(_,i) => <circle cx={140+i*83%300} cy={12+i*39%111} r={.4+i%3*.35} />)}
+      <path class="comet" d="M272 48l68-24-66 26z"/>
+      <path class="comet replay" d="M250 56l68-24-66 26z"/>
+      <circle class="moon" cx="367" cy="54" r="22" fill="#fff1bc"/>
+      <use href="#star" transform="translate(303 70) scale(.5)"/>
+      <use href="#star" transform="translate(408 27) scale(.35)"/>
+    </g>
+    <path fill="#668da2" d="M130 200L253 114l24-4 45-37 33 32 13-9 10 2 62-42V200Z"/>
+    <path fill="#bdd7d9" d="M278 109l44-36 29 28-22-13 3 10-16-11-5 10-3-4Z M382 96l58-40v27l-14-3-1-8-16 18 2-9Z"/>
+    <path fill="#366277" d="M0 174Q112 130 208 142T440 94V200H0Z"/>
+    <g class="forest" fill="#1c4355">
+      <path d="M116 200Q293 178 440 126V200Z" />
+      {Array.from({length:35},(_,i) => <use href="#pine" transform={`translate(${206+i*7} ${170-i*1.45-(i*17%21)}) scale(${.6+i%4*.16})`}/>)}
+    </g>
+    <g fill="#102b39">
+      <path d="M0 200v-39Q182 189 274 186T440 157V200Z" />
+      {Array.from({length:11},(_,i) => <use href="#pine" transform={`translate(${310+i*13} ${161-i*4-(i*9%27)}) scale(${1+i*.12})`}/>)}
+    </g>
+  </svg>
+)}
+
+<script>
+  const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+  for (const card of document.querySelectorAll<HTMLElement>('.about, .blog')) {
+    card.addEventListener('pointermove', event => {
+      if (!motion.matches || event.pointerType !== 'mouse') return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--x', String((event.clientX - box.left) / box.width - .5));
+      card.style.setProperty('--y', String((event.clientY - box.top) / box.height - .5));
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--x');
+      card.style.removeProperty('--y');
+    });
+  }
+</script>

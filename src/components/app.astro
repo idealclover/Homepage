@@ -6,52 +6,31 @@ import Card_4x2 from "./card_4x2.astro";
 import Card_8x1 from "./card_8x1.astro";
 import Articles_List from "./articles_list.astro";
 import info from "../data/info";
-// const showCV = false;
+import Profile from './profile.astro';
+import '../styles/home.css';
+const sections = ['articles', 'projects', 'diary', 'music', 'social', 'contact'];
+const secondaryProjects = info.projectCards.filter(card => card.secondaryOnPhone);
 ---
 
-<div class="container m-auto lg:max-xl:w-min main">
-  <div
-    class="xl:flex xl:flex-row xl:justify-between max-w-screen-2xl px-2 xs:px-5 lg:px-10"
-  >
-    <aside
-      class="min-w-full md:min-w-0 xl:basis-1/3 xl:h-screen xl:sticky xl:top-0"
-    >
-      <div class="pt-10 xl:pt-20"></div>
-      <div class="w-64">
-        <img
-          class="w-32 h-32 md:w-52 md:h-52 rounded-full"
-          src={info.imgUrl}
-          alt={info.title}
-        />
-        <div class="pt-10"></div>
-        <h1 class="text-4xl font-bold pl-2">{info.title}</h1>
-        <p class="text-lg pl-2">{info.desc}</p>
-      </div>
-    </aside>
-
+<div class="home" id="top">
+    <Profile sections={sections} />
     <main>
-      <div class="pt-10 xl:pt-20"></div>
-      <div class="grid grid-cols-4 gap-x-4 lg:gap-x-8 lg:w-[54rem]">
-        <div class="col-span-4 md:col-span-2">
-          <Card_4x2 info={info.titleCard} />
-          <Card_4x2 info={info.blogCard} />
-        </div>
-
-        <div class="hidden md:block col-span-2">
-          <Card_2x1 info={info.primaryCards[0]} />
-          <Card_2x1 info={info.primaryCards[1]} />
-          <Card_2x1 info={info.primaryCards[2]} />
-          <Card_2x1 info={info.primaryCards[3]} />
+      <div class="grid grid-cols-4 board">
+        <div class="opening col-span-4" data-enter>
+          <Card_4x2 info={info.titleCard} variant="about" />
+          <Card_4x2 info={info.blogCard} variant="blog" />
+          <div class="socials desktop-socials" aria-label={info.sectionTitles[4].title}>
+            {info.primaryCards.map(card => <Card_2x1 info={card} />)}
+          </div>
         </div>
 
         <!-- 文章列表 -->
-        <div class="col-span-4">
-          <Card_8x1 info={info.sectionTitles[0]} />
-          <Articles_List />
+        <div class="col-span-4 section" id={sections[0]}>
+          <Articles_List title={info.sectionTitles[0].title} />
         </div>
 
         <!-- 个人项目 -->
-        <div class="col-span-4">
+        <div class="col-span-4 section" id={sections[1]}>
           <Card_8x1 info={info.sectionTitles[1]} />
         </div>
         <div class="col-span-4 md:col-span-2">
@@ -59,48 +38,34 @@ import info from "../data/info";
         </div>
         {
           info.projectCards.map((card) => (
-            <div class="col-span-4 sm:col-span-2 md:col-span-1">
+            <div class:list={['col-span-4 sm:col-span-2 md:col-span-1', { 'max-sm:hidden': card.secondaryOnPhone }]}>
               <Card_2x2 info={card} />
             </div>
           ))
         }
+        {secondaryProjects.length > 0 && (
+          <details class="col-span-4 sm:hidden other-projects">
+            <summary>
+              <span>另外 {secondaryProjects.length} 个项目</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            {secondaryProjects.map(card => <Card_2x2 info={card} />)}
+          </details>
+        )}
         <div class="col-span-4 md:col-span-2">
           <Card_4x2 info={info.projectCardEnd} />
         </div>
 
         <!-- 生活日记 -->
-        <div class="col-span-4">
+        <div class="col-span-4 section" id={sections[2]}>
           <Card_8x1 info={info.sectionTitles[2]} />
         </div>
-        <div class="col-span-4 overflow-x-auto scrollbar-hide">
-          <div
-            class="flex flex-nowrap gap-4 pb-4 md:hidden"
-            style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;"
-          >
-            {
-              info.diaryCards.map((card) => (
-                <div
-                  class="flex-none w-[55%] scroll-snap-align-start"
-                  style="scroll-snap-align: start;"
-                >
-                  <Card_2x3 info={card} />
-                </div>
-              ))
-            }
-          </div>
-          <div class="hidden md:grid md:grid-cols-4 gap-x-4 lg:gap-x-8">
-            {
-              info.diaryCards.map((card) => (
-                <div class="col-span-1">
-                  <Card_2x3 info={card} />
-                </div>
-              ))
-            }
-          </div>
+        <div class="col-span-4 diary-strip">
+          {info.diaryCards.map(card => <Card_2x3 info={card} />)}
         </div>
 
         <!-- 音乐创作 -->
-        <div class="col-span-4">
+        <div class="col-span-4 section" id={sections[3]}>
           <Card_8x1 info={info.sectionTitles[3]} />
         </div>
         {
@@ -111,29 +76,23 @@ import info from "../data/info";
           ))
         }
 
-        <!-- 关注翠翠 -->
-        <div class="md:hidden col-span-4">
+        <!-- 手机先读内容，再关注；DOM 顺序也保持一致。 -->
+        <section class="col-span-4 section md:hidden" id={sections[4]}>
           <Card_8x1 info={info.sectionTitles[4]} />
-        </div>
-        {
-          info.primaryCards.map((card) => (
-            <div class="md:hidden sm:col-span-2 col-span-4">
-              <Card_2x1 info={card} />
-            </div>
-          ))
-        }
+          <div class="socials">
+            {info.primaryCards.map(card => <Card_2x1 info={card} />)}
+          </div>
+        </section>
 
         <!-- 联系方式 -->
-        <div class="col-span-4">
+        <section class="col-span-4 section contacts" id={sections[5]}>
           <Card_8x1 info={info.sectionTitles[5]} />
-        </div>
-        {
-          info.teleCards.map((card) => (
-            <div class="col-span-4 md:col-span-2">
-              <Card_2x1 info={card} />
-            </div>
-          ))
-        }
+          {info.teleCards.map(({title, url, iconClass}) => (
+            <a href={url} target="_blank" class="contact-link" aria-label={title} title={title}>
+              <span class={iconClass} aria-hidden="true" /><span>{title}</span>
+            </a>
+          ))}
+        </section>
       </div>
 
       <footer class="text-center py-10">
@@ -179,59 +138,21 @@ import info from "../data/info";
         </div>
       </footer>
     </main>
-  </div>
 </div>
-
-<style>
-  .mail {
-    background: url("https://image.idealclover.cn/projects/Homepage/icons/icons.png") -0px -0px
-      no-repeat;
-    width: 64px;
-    height: 64px;
-  }
-  .QQ {
-    background: url("https://image.idealclover.cn/projects/Homepage/icons/icons.png") -64px -0px
-      no-repeat;
-    width: 64px;
-    height: 64px;
-  }
-  .telegram {
-    background: url("https://image.idealclover.cn/projects/Homepage/icons/icons.png") -128px -0px
-      no-repeat;
-    width: 64px;
-    height: 64px;
-  }
-  .twitter {
-    background: url("https://image.idealclover.cn/projects/Homepage/icons/icons.png") -192px -0px
-      no-repeat;
-    width: 64px;
-    height: 64px;
-  }
-
-  /* 隐藏滚动条但保留滚动功能 */
-  .scrollbar-hide {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none; /* Chrome, Safari and Opera */
-  }
-</style>
 
 <script>
   // 更新粉丝数
   import updateInfo from "../data/update";
 
-  document.addEventListener("DOMContentLoaded", () => {
-    updateInfo.forEach((item) => {
-      fetch(item.updateUrl)
-        .then((response) => response.json())
-        .then((data) => {
-          const element = document.querySelector(`.${item.className}`);
-          if (data.count == null) return;
-          if (element) element.textContent = data.count + " Followers";
-        })
-        .catch((error) => console.error("Error:", error));
-    });
+  updateInfo.forEach((item) => {
+    const counters = document.querySelectorAll(`[data-count="${item.className}"]`);
+    if (!counters.length) return;
+    fetch(item.updateUrl)
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.failed || typeof data.count !== 'number') return;
+        counters.forEach(counter => { counter.textContent = String(data.count); });
+      })
+      .catch(() => { /* 网络不可用时保留静态计数 */ });
   });
 </script>
