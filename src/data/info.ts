@@ -155,7 +155,7 @@ export default {
       desc: "给头像戴个口罩",
       fulldesc: "给头像戴个口罩，总计 UV 100w+",
       subdesc: "微信小程序",
-      url: "https://idealclover.top/archives/602",
+      url: "https://idealclover.top/archives/602/",
       btnText: "1M+ Users",
       art: "mask",
     },

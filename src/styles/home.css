@@ -138,6 +138,7 @@ body::before {
               linear-gradient(120deg,#f1faff,#b6e4ff);
 }
 .photo .schedule-art::after { content:none; }
+.defer-pictures .picture:not(.in-range) { background-image:none; }
 .exhibit { aspect-ratio:9/16; background:#183730; display:flex; align-items:flex-end; }
 .exhibit p { padding:48px 16px 18px; color:white; background:linear-gradient(transparent,#081411ed); width:100%; }
 .diary-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
