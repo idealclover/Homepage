@@ -35,11 +35,6 @@ export default {
       url: "https://music.163.com/#/artist?id=52267156",
       iconClass: "netease",
     },
-    // {
-    //   title: "即刻",
-    //   url: "https://web.okjike.com/u/e2ede1ee-79e6-420b-92fc-9983566db44c",
-    //   iconClass: "jike",
-    // },
     {
       title: "酷安",
       url: "https://www.coolapk.com/u/999081",
@@ -76,10 +71,10 @@ export default {
       platform: "github",
     },
     {
-      title: "即刻",
-      url: "https://web.okjike.com/u/e2ede1ee-79e6-420b-92fc-9983566db44c",
-      btnText: "594 Followers",
-      platform: "jike",
+      title: "小红书",
+      url: "https://www.xiaohongshu.com/user/profile/62150e8a0000000010009794",
+      btnText: "418 Followers",
+      platform: "xiaohongshu",
     },
     // {
     //   title: "网易云",

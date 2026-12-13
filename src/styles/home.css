@@ -90,12 +90,11 @@ body::before {
 .platform[data-brand=zhihu] { background:#d7ebff; color:#0a479c; --logo:#096deb; }
 .platform[data-brand=bili] { background:#ffe0eb; color:#9b244d; --logo:#ed5284; }
 .platform[data-brand=github] { background:#23282e; color:white; --logo:white; }
-.platform[data-brand=jike] { background:#ffea59; color:#453618; }
+.platform[data-brand=xiaohongshu] { background:#ffdad2; color:#a2182a; }
 .mark { display:block; width:38px; height:38px; margin-bottom:auto; fill:var(--logo); transition:transform .4s var(--ease); }
-.platform .jike, .contact-link > :first-child {
+.contact-link > :first-child {
   width:32px; height:32px; background:url(/icons/icons.png) no-repeat;
 }
-.platform .jike { background-position:-256px 0; border-radius:8px; box-shadow:0 2px 5px #6a470025; }
 .platform .out { position:absolute; top:26px; right:24px; opacity:.74; }
 .platform strong { font-weight:400; font-size:23px; }
 .followers { font-size:14px; font-variant-numeric:tabular-nums; }
@@ -215,7 +214,6 @@ body::before {
   .platform .out { font-size:12px; top:19px; right:14px; }
   .platform strong { font-size:18px; }
   .platform .mark { width:28px; height:28px; margin:auto; }
-  .platform .jike { width:32px; height:32px; }
   .followers { grid-column:span 2; font-size:13px; }
   .followers b { font-size:16px; }
   .home .surface, .tile { border-radius:18px; }

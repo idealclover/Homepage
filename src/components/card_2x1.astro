@@ -1,9 +1,10 @@
 ---
-// Simple Icons (CC0). 即刻使用原站图标精灵。
+// Simple Icons (CC0).
 import zhihu from '../icons/zhihu.svg?raw';
 import bili from '../icons/bilibili.svg?raw';
 import github from '../icons/github.svg?raw';
-const marks: Record<string, string> = { zhihu, bili, github };
+import xiaohongshu from '../icons/xiaohongshu.svg?raw';
+const marks: Record<string, string> = { zhihu, bili, github, xiaohongshu };
 interface Props {
   info: { title: string; url: string; platform: string; btnText: string };
 }
@@ -13,7 +14,7 @@ const { platform } = info;
 
 <a href={info.url} target="_blank" class="tile">
   <div class="surface platform" data-brand={platform}>
-    {marks[platform] ? <span class="mark" aria-hidden="true" set:html={marks[platform]} /> : <span class="mark jike" aria-hidden="true" />}
+    <span class="mark" aria-hidden="true" set:html={marks[platform]} />
     <span class="out" aria-hidden="true"></span>
     <strong>{info.title}</strong>
     <span class="followers"><b data-count={platform}>{info.btnText.split(' ')[0]}</b> Followers</span>
