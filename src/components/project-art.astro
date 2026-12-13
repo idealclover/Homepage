@@ -18,6 +18,13 @@ const { art } = Astro.props;
     <path fill="#eb6941" d="M10 51a43 12 0 0 0 86 0Q90 87 53 88Q16 87 10 51"/>
     <path d="M25 67l10 8" stroke="#ffb088" stroke-width="5"/>
   </>}
+  {art === 'dsh' && <>
+    <path class="moving" d="M34 26q0-12-12-12m12 12q0-16 13-17" stroke="white" stroke-width="5"/>
+    <path fill="#7585e9" d="M6 60a29 29 0 0 1 54-15q11 19 18 4Q65 45 65 29q13 0 16 11 5-11 17-11 0 16-14 20C80 99 6 100 6 60Z"/>
+    <path fill="#fff" d="M6 60q24 28 71 6C58 98 6 91 6 60"/>
+    <circle cx="24" cy="54" r="4" fill="#303d80"/>
+    <path fill="#5263bf" d="M40 61q16-1 20 15-18 2-20-15"/>
+  </>}
   {art === 'mask' && <g transform="rotate(-18 50 50)">
     <g class="moving" stroke-width="4" stroke="#fff">
       <path d="M27 31Q-8 7 8 54Q11 64 23 68M73 31Q108 7 92 54Q89 64 77 68"/>
@@ -25,36 +32,4 @@ const { art } = Astro.props;
       <path d="M32 44q18 6 36 0M32 55q18 6 36 0M32 66q18 6 36 0" stroke="#bceaff"/>
     </g>
   </g>}
-  {art === 'cap' && <g class="moving" transform="translate(0 6)">
-    <path fill="#776abd" d="M23 41v27q28 21 56 0V41"/>
-    <path fill="#49437d" d="M2 38l49-23 48 23-48 24Z"/>
-    <path stroke="#f8bd42" stroke-width="4" d="M50 38l37 10v22"/>
-    <path fill="#ffc442" d="M81 80l6-22 6 22Z"/>
-  </g>}
-  {art === 'heart' && <g transform="rotate(12 50 50)">
-    <path fill="#ffb2a9" d="M9 43L50 14l41 29v43H9Z"/>
-    <path class="moving" fill="#e94b68" d="M50 65C-14 21 39-6 50 21C62-6 114 21 50 65"/>
-    <path fill="#fffaf1" d="M9 43l41 25 41-25v43H9Z"/>
-    <path fill="#ffe2cc" d="M9 86l41-28 41 28Z"/>
-  </g>}
-  {art === 'download' && <>
-    <path fill="white" d="M24 68a18 18 0 0 1 1-36 28 28 0 0 1 55 5 16 16 0 0 1 0 31Z"/>
-    <path class="moving" d="M52 40v43M32 63l20 20 20-20" stroke="#298eae" stroke-width="10"/>
-  </>}
-  {art === 'book' && <g transform="rotate(12 50 50)">
-    <path fill="#c66c43" d="M6 25h88v57H55q-5 8-10 0H6Z"/>
-    <path fill="#fff8e3" d="M11 17q22-5 39 8 17-13 39-8v56q-22-5-39 8-17-13-39-8Z"/>
-    <path d="M50 26v53M20 32l20 5M20 43l20 5M20 54l14 4" stroke="#efc093" stroke-width="3"/>
-    <path class="moving" fill="#e76548" d="M63 17l14-4v41l-7-5-7 9Z"/>
-  </g>}
-  {art === 'pen' && <>
-    <path d="M6 84q10-10 18 0t18 0 18 0 22-2" stroke="#499669" stroke-width="4"/>
-    <g class="moving">
-      <path fill="#398e6b" d="M14 76l7-24 49-45q10-6 20 15L39 68Z"/>
-      <path d="M21 52l18 16-25 8Z" fill="#ffefc6"/>
-      <path d="M21 52l49-45 8 5-48 48Z" fill="#72c999"/>
-      <path d="M14 76l3-10 7 7Z" fill="#255542"/>
-      <path d="M61 16l18 15" stroke="#ffda73" stroke-width="6"/>
-    </g>
-  </>}
 </svg>

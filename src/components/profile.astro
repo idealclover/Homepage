@@ -6,8 +6,6 @@ const icons = [
   'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   'M3 5h18v15H3z M3 17l6-6 4 4 3-3 5 5 M16 9h.1',
   'M9 17V5l11-2v12 M9 17a3 3 0 1 1-3-3h3 M20 15a3 3 0 1 1-3-3h3',
-  '',
-  'M2 5h20v14H2z M2 6l10 8L22 6',
 ];
 ---
 <aside class="profile">
@@ -23,20 +21,18 @@ const icons = [
         <circle class="trail" cx="130" cy="130" r="122" fill="none" stroke="currentColor" stroke-dasharray="3 6" stroke-width="1.5" />
         <use href="#star" x="32" y="53"/><use href="#star" x="222" y="49" fill="#edb948"/>
         <use href="#star" x="20" y="187" fill="#edb948" />
-        <g transform="translate(213 213) rotate(24)"><use class="lucky" href="#clover" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/></g>
+        <g transform="translate(213 213) rotate(24)">
+          <g class="badge-turn"><use class="lucky" href="#clover" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/></g>
+        </g>
       </svg>
     </button>
     <div>
       <h1>{info.title}</h1>
       <p>{info.desc}</p>
-      <div class="location">
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        {info.location}
-      </div>
     </div>
   </div>
   <nav aria-label="页内导航">
-    {icons.map((d, i) => d && <a href={`#${sections[i]}`}>
+    {icons.map((d, i) => <a href={`#${sections[i]}`}>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={d}/></svg>
       {info.sectionTitles[i].title.split(' ')[1]}
     </a>)}

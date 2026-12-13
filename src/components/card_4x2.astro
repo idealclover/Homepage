@@ -23,7 +23,7 @@ const { info, variant } = Astro.props;
   <div class:list={['surface feature', info.textStyle, !variant && 'photo']}>
     {variant ? <Scenery variant={variant}/> : <div class:list={['picture',info.bgStyle]} />}
     <h2>{info.title}</h2>
-    <p>{[info.desc,info.subdesc,info.thirddesc].filter(Boolean).map((line,i) => <span class:list={['block', { 'max-md:hidden': variant === 'blog' && i > 0 }]}>{line}</span>)}</p>
+    <p>{[info.desc,info.subdesc,info.thirddesc].filter(Boolean).map(line => <span class="block">{line}</span>)}</p>
     <span class="action">{info.btnText}<span class="out" aria-hidden="true"></span></span>
   </div>
 </a>

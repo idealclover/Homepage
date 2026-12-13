@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-35 -35 70 70" width="512" height="512">
+  <g fill="#35ac76" transform="rotate(23)">
+    <path id="petal" d="M0 0C-6-3-25-18-14-29Q-8-35 0-29Q9-35 14-29C25-18 6-3 0 0"/>
+    <use xlink:href="#petal" transform="rotate(90)"/>
+    <use xlink:href="#petal" transform="rotate(180)"/>
+    <use xlink:href="#petal" transform="rotate(270)"/>
+  </g>
+</svg>

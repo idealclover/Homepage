@@ -12,6 +12,10 @@ export default [
     updateUrl: "https://api.swo.moe/stats/github/idealclover",
   },
   {
+    className: "jike",
+    updateUrl: "https://api.swo.moe/stats/jike/e2ede1ee-79e6-420b-92fc-9983566db44c",
+  },
+  {
     className: "netease",
     updateUrl: "https://api.swo.moe/stats/neteasemusic/78983390",
   },

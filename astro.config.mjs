@@ -1,16 +1,12 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 
-// https://astro.build/config
+const siteMode = process.env.SITE_MODE || "moe";
+const sites = { moe: "https://icl.moe", cn: "https://idealclover.cn", top: "https://idealclover.top" };
+if (!Object.hasOwn(sites, siteMode)) throw new Error(`Unknown SITE_MODE: ${siteMode}`);
+
 export default defineConfig({
   integrations: [tailwind()],
-
-  // dev mode
-  // site: 'http://localhost:4321'
-
-  // production mode
-  site: 'https://image.idealclover.cn/projects/Homepage',
-
-  // mode: 不同的网站 cn/top/moe
-  siteMode: "moe"
+  site: sites[siteMode],
+  siteMode,
 });
