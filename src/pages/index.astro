@@ -57,16 +57,40 @@ const font = import.meta.env.DEV ? '/fonts/MaoKenZhuYuanTi.ttf' : '/fonts/MaoKen
   <body>
     <script is:inline>
       if ('IntersectionObserver' in window) {
-        const pictures = new IntersectionObserver(entries => {
-          for (const {target, isIntersecting} of entries) {
-            if (!isIntersecting) continue;
-            target.classList.add('in-range');
-            pictures.unobserve(target);
-          }
-        }, {rootMargin: '320px'});
         document.documentElement.classList.add('defer-pictures');
         document.addEventListener('DOMContentLoaded', () => {
-          document.querySelectorAll('.picture').forEach(el => pictures.observe(el));
+          const pending = new Set(document.querySelectorAll('.picture'));
+          function reveal(el) {
+            if (!pending.delete(el)) return;
+            el.classList.add('in-range');
+            observer.unobserve(el);
+          }
+          const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) reveal(entry.target);
+            }
+          }, {rootMargin: '320px'});
+          pending.forEach(el => observer.observe(el));
+
+          function nextBatch() {
+            if (!pending.size || navigator.connection?.saveData || matchMedia('(prefers-reduced-data: reduce)').matches) return;
+            let remaining = 2;
+            for (const el of pending) {
+              if (!el.getClientRects().length) continue;
+              reveal(el);
+              if (!--remaining) break;
+            }
+            if (!remaining && pending.size) setTimeout(nextBatch, 200);
+          }
+          const portraitImage = document.querySelector('img[fetchpriority="high"]');
+          const portraitReady = new Promise(resolve => {
+            if (!portraitImage || portraitImage.complete) return resolve();
+            portraitImage.addEventListener('load', resolve, {once: true});
+            portraitImage.addEventListener('error', resolve, {once: true});
+          });
+          Promise.all([portraitReady, document.fonts?.ready]).then(() => {
+            requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(nextBatch, 150)));
+          });
         });
       }
     </script>
