@@ -33,7 +33,7 @@ body::before {
 }
 ::selection { background: #b4ebbb; color: #153c2b; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.github-corner svg { z-index: 2; width: clamp(44px,5vw,74px); height:auto; fill: var(--ink) !important; color: var(--paper) !important; }
+.github-corner svg { z-index: 2; width:56px; height:56px; fill: var(--ink) !important; color: var(--paper) !important; }
 .home {
   position: relative; display: grid; grid-template-columns: 268px minmax(0,1fr);
   width: min(1190px,91%); margin: auto; padding: clamp(48px,7vh,84px) 0 0;
